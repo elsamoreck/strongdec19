@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hold Your Standards Without Apology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 35%, rgba(227, 28, 37, 0.14) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-icon .line {
+            width: 40px;
+            height: 4px;
+            background: var(--red);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(46px, 11vw, 120px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .bar {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Principle Sections */
+        .principle {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .principle-bg {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .principle-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .principle-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .principle-num {
+            width: 54px;
+            height: 54px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .principle-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            color: var(--white);
+        }
+
+        .principle-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .principle h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 46px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .principle p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .principle strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .principle em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Contrast Box */
+        .contrast-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .contrast-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .contrast-header h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            padding: 16px 24px;
+        }
+
+        .contrast-header h3.weak {
+            color: var(--gray);
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .contrast-header h3.strong {
+            color: var(--red);
+        }
+
+        .contrast-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .contrast-side {
+            padding: 24px;
+        }
+
+        .contrast-side.weak {
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .contrast-side p {
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .contrast-side.weak p {
+            color: var(--gray);
+        }
+
+        .contrast-side.strong p {
+            color: var(--off-white);
+        }
+
+        /* Mantra Box */
+        .mantra-box {
+            background: rgba(227, 28, 37, 0.08);
+            border: 1px solid rgba(227, 28, 37, 0.2);
+            padding: 30px 32px;
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .mantra-box p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin: 0;
+        }
+
+        .mantra-box .accent {
+            color: var(--red);
+        }
+
+        /* Divider */
+        .divider {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 40px;
+            background: var(--red);
+            opacity: 0.3;
+        }
+
+        .divider::before {
+            top: 0;
+        }
+
+        .divider::after {
+            bottom: 0;
+        }
+
+        .divider p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 34px;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+
+        .divider .accent {
+            color: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .principle-bg {
+                font-size: 200px;
+                top: 80px;
+            }
+            
+            .contrast-header,
+            .contrast-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .contrast-header h3.weak,
+            .contrast-side.weak {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+            
+            .divider p {
+                font-size: 26px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-icon">
+            <div class="line"></div>
+        </div>
+        <h1>HOLD YOUR<br><span class="accent">STANDARDS</span><br>WITHOUT APOLOGY</h1>
+        <p class="hero-sub">Your standards are your self-respect made visible. Stop negotiating them. Stop apologizing for them. Start enforcing them.</p>
+        <div class="scroll-cue">
+            <span class="text">READ</span>
+            <div class="bar"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Most men don't have standards. They have preferences that collapse under the slightest pressure—from loneliness, from attraction, from fear of being alone. The moment a woman shows interest, all those "non-negotiables" become negotiable.</p>
+            <p>Real standards are lines you won't cross. Behaviors you won't tolerate. Values you won't compromise. And the men who hold them—without apology, without explanation, without wavering—are the men who command the deepest respect.</p>
+            <p>Here's how to become one of them.</p>
+        </section>
+
+        <section class="principle">
+            <div class="principle-bg">01</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>01</span></div>
+                    <span class="principle-tag">PRINCIPLE ONE</span>
+                </div>
+                <h2>DEFINE YOUR NON-NEGOTIABLES BEFORE YOU NEED THEM</h2>
+                <p>Standards defined in the heat of the moment aren't standards—they're reactions. <strong>Real standards are decided in advance, when you're thinking clearly, before attraction or emotion cloud your judgment.</strong></p>
+                <p>Sit down and write them out. What behaviors are automatic deal-breakers? What values must she share? What treatment will you not accept? <em>Be specific. Vague standards are easily rationalized away.</em></p>
+                <p>When you know your lines before you meet her, you won't redraw them when she's standing in front of you. The decision is already made.</p>
+                <div class="contrast-box">
+                    <div class="contrast-header">
+                        <h3 class="weak">WITHOUT CLARITY</h3>
+                        <h3 class="strong">WITH CLARITY</h3>
+                    </div>
+                    <div class="contrast-body">
+                        <div class="contrast-side weak">
+                            <p>"She's kind of rude to waiters, but maybe she was having a bad day... I'll see how it goes..."</p>
+                        </div>
+                        <div class="contrast-side strong">
+                            <p>"How someone treats service workers reveals character. This is a non-negotiable. There won't be a second date."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <p>DECIDE YOUR <span class="accent">STANDARDS</span> WHEN YOU'RE <span class="accent">CLEAR</span>.<br>ENFORCE THEM WHEN YOU'RE <span class="accent">TESTED</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="principle">
+            <div class="principle-bg">02</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>02</span></div>
+                    <span class="principle-tag">PRINCIPLE TWO</span>
+                </div>
+                <h2>ENFORCE ON FIRST VIOLATION—NOT THIRD</h2>
+                <p>The moment you let a standard slide "just this once," it's no longer a standard. It's a suggestion. <strong>And she knows it.</strong></p>
+                <p>When someone crosses a line and you do nothing, you've taught them the line doesn't exist. You've shown that your words don't match your actions—that you can be pushed, that you'll accept less than you claimed to require. <em>Your credibility dies the first time you fail to enforce.</em></p>
+                <p>This doesn't mean being harsh or dramatic. It means responding immediately, clearly, and without second chances for non-negotiables. Some things only need to happen once.</p>
+                <div class="contrast-box">
+                    <div class="contrast-header">
+                        <h3 class="weak">DELAYED ENFORCEMENT</h3>
+                        <h3 class="strong">IMMEDIATE ENFORCEMENT</h3>
+                    </div>
+                    <div class="contrast-body">
+                        <div class="contrast-side weak">
+                            <p>"She cancelled last minute again. I'll give her one more chance... maybe she's really busy..."</p>
+                        </div>
+                        <div class="contrast-side strong">
+                            <p>"I don't invest time in people who don't respect mine. No drama, no explanation. Just done."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <p>WHAT YOU <span class="accent">TOLERATE</span>, YOU <span class="accent">TEACH</span>.<br>WHAT YOU <span class="accent">ACCEPT</span>, YOU <span class="accent">ENCOURAGE</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider">
+            <p>YOUR STANDARDS ARE A <span class="accent">FILTER</span>,<br>NOT A <span class="accent">PRISON</span>.</p>
+        </div>
+
+        <section class="principle">
+            <div class="principle-bg">03</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>03</span></div>
+                    <span class="principle-tag">PRINCIPLE THREE</span>
+                </div>
+                <h2>STATE, DON'T EXPLAIN OR JUSTIFY</h2>
+                <p>When you hold a standard, you don't owe anyone an essay about why. <strong>Over-explaining is a form of seeking approval. It signals that you're not confident in your own boundaries—that you need her to agree with them.</strong></p>
+                <p>A man with real standards states them simply and then stops talking. "This doesn't work for me." "I don't tolerate that." "We're done." <em>No justification. No five-paragraph defense. No negotiation.</em></p>
+                <p>The more you explain, the more you open the door to arguments, manipulation, and erosion. Say it once. Mean it. Move on.</p>
+                <div class="contrast-box">
+                    <div class="contrast-header">
+                        <h3 class="weak">OVER-EXPLAINING</h3>
+                        <h3 class="strong">STATING CLEARLY</h3>
+                    </div>
+                    <div class="contrast-body">
+                        <div class="contrast-side weak">
+                            <p>"Look, I just feel like when you talk to me that way it makes me feel disrespected, and I've had relationships in the past where..."</p>
+                        </div>
+                        <div class="contrast-side strong">
+                            <p>"Don't speak to me like that." Full stop. No elaboration. Eye contact held. Boundary stated.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <p>YOUR BOUNDARIES DON'T REQUIRE <span class="accent">PERMISSION</span>.<br>THEY REQUIRE <span class="accent">ENFORCEMENT</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="principle">
+            <div class="principle-bg">04</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>04</span></div>
+                    <span class="principle-tag">PRINCIPLE FOUR</span>
+                </div>
+                <h2>BE WILLING TO WALK AWAY—AND MEAN IT</h2>
+                <p>Standards without consequences are wishes. <strong>The only thing that gives your standards power is your genuine willingness to enforce them—up to and including walking away entirely.</strong></p>
+                <p>This is where most men fail. They hold standards until holding them costs something. Until walking away means being alone. Until enforcing the line means losing her. <em>And in that moment, their standards reveal themselves to be theater.</em></p>
+                <p>You must be willing to be alone rather than be with someone who doesn't meet your standards. That willingness is what makes your standards real—and what makes you attractive to women who actually deserve you.</p>
+                <div class="contrast-box">
+                    <div class="contrast-header">
+                        <h3 class="weak">EMPTY THREAT</h3>
+                        <h3 class="strong">REAL WILLINGNESS</h3>
+                    </div>
+                    <div class="contrast-body">
+                        <div class="contrast-side weak">
+                            <p>"If you do that again, I'm done." (She does it again. He stays. She learns his words mean nothing.)</p>
+                        </div>
+                        <div class="contrast-side strong">
+                            <p>No warning. No announcement. When standards are violated, he simply leaves—calmly, permanently, without drama.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <p>THE POWER OF YOUR <span class="accent">STANDARDS</span><br>IS YOUR WILLINGNESS TO <span class="accent">LOSE HER</span> FOR THEM.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Your standards aren't mean. They aren't harsh. They aren't asking too much. They're the minimum requirements for access to your time, energy, and heart. Define them clearly. Enforce them immediately. State them simply. Walk away when needed. That's not being difficult. That's being a man who respects himself.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
